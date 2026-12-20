@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <meta name="description" content="ONEAID helps you find nearby hospitals, police stations and fire services, with India's emergency number one tap away.">
+  <title>ONEAID — Help Within Reach</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="ONEAID home">
+      <span class="brand-mark" aria-hidden="true"><span></span><i></i></span>
+      <span class="brand-name">ONE<span>AID</span><small>HELP WITHIN REACH</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#services">Find help</a><a href="#how-it-works">How it works</a><a href="#safety">Safety</a>
+    </nav>
+    <a class="header-emergency" href="tel:112"><span class="pulse-dot"></span> Emergency · 112</a>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> INDIA-WIDE EMERGENCY DIRECTORY</div>
+        <h1>When every minute matters,<br><em>find help nearby.</em></h1>
+        <p class="hero-description">One place to find nearby hospitals, police stations and fire services. Clear information, simple directions, and India's emergency number within reach.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="tel:112"><span class="button-icon">↗</span> Call emergency helpline <strong>112</strong></a>
+          <button class="button button-secondary" id="locateBtn" type="button"><span class="button-icon">⌖</span> Find services near me</button>
+        </div>
+        <div class="hero-note"><span class="shield-icon">✓</span> Emergency calling is free to access. No account required.</div>
+      </div>
+      <div class="hero-visual" aria-label="Nearby emergency services map preview">
+        <div class="map-topline"><span class="live-indicator"></span> YOUR AREA, AT A GLANCE <span class="map-topline-right">MAP PREVIEW</span></div>
+        <div class="map-art">
+          <div class="map-road road-one"></div><div class="map-road road-two"></div><div class="map-road road-three"></div>
+          <div class="map-block block-one"></div><div class="map-block block-two"></div><div class="map-block block-three"></div>
+          <div class="map-block block-four"></div><div class="map-block block-five"></div>
+          <span class="map-pin pin-hospital"><b>+</b></span><span class="map-pin pin-police"><b>✦</b></span>
+          <span class="map-pin pin-fire"><b>⌁</b></span><span class="you-pin"><i></i><b>YOU</b></span>
+          <div class="map-legend"><span><i class="legend-blue"></i> Hospital</span><span><i class="legend-red"></i> Emergency services</span></div>
+        </div>
+        <div class="map-bottom"><span>Location is only used when you choose to share it.</span><span class="map-coordinates">ONEAID / 01</span></div>
+      </div>
+    </section>
+
+    <section class="emergency-strip" aria-label="Emergency contact">
+      <div class="emergency-strip-copy"><span class="emergency-symbol">!</span><div><strong>Need urgent help right now?</strong><small>Call India's unified emergency number. Do not wait for a listing or booking.</small></div></div>
+      <a href="tel:112" class="emergency-call">Call 112 <span>↗</span></a>
+    </section>
+
+    <section class="services-section section-wrap" id="services">
+      <div class="section-heading">
+        <div><div class="eyebrow">LOCAL SUPPORT, MADE SIMPLE</div><h2>Find the right help, <em>closer to you.</em></h2></div>
+        <p>Choose a service and share your location to explore nearby places.</p>
+      </div>
+      <div class="service-tabs" role="group" aria-label="Choose service type">
+        <button class="service-tab active" data-kind="hospital" type="button"><span class="tab-icon hospital-icon">+</span><span><b>Hospitals</b><small>Medical facilities</small></span></button>
+        <button class="service-tab" data-kind="police" type="button"><span class="tab-icon police-icon">✦</span><span><b>Police</b><small>Police stations</small></span></button>
+        <button class="service-tab" data-kind="fire" type="button"><span class="tab-icon fire-icon">⌁</span><span><b>Fire services</b><small>Fire stations</small></span></button>
+        <button class="service-tab" data-kind="ambulance" type="button"><span class="tab-icon ambulance-icon">＋</span><span><b>Ambulance</b><small>Emergency access</small></span></button>
+      </div>
+      <div class="finder-layout">
+        <div class="results-panel">
+          <div class="results-heading"><div><h3 id="resultsTitle">Nearby hospitals</h3><p id="resultsSubtitle">Share your location to find services around you.</p></div><span class="result-count" id="resultCount">—</span></div>
+          <div class="location-status" id="locationStatus"><span class="status-icon">⌖</span><span>Location has not been shared.</span></div>
+          <div class="results-list" id="resultsList">
+            <div class="empty-state"><span class="empty-symbol">⌖</span><b>Your nearby services will appear here</b><p>Allow location access to search around your current position. You can also explore by moving the map.</p><button class="text-button" id="emptyLocateBtn" type="button">Use my location <span>→</span></button></div>
+          </div>
+          <p class="data-note">Listings are sourced from OpenStreetMap community data and may be incomplete or out of date. Call to confirm before travelling.</p>
+        </div>
+        <div class="live-map-panel"><div id="serviceMap" role="application" aria-label="Map of nearby services"></div><div class="map-controls"><span><i class="live-indicator"></i> SERVICE MAP</span><button id="recenterBtn" type="button" aria-label="Recenter map">◎</button></div></div>
+      </div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="section-wrap">
+        <div class="eyebrow">A CLEARER WAY TO FIND HELP</div><h2>Three simple steps.<br><em>Less searching. More clarity.</em></h2>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><div class="step-art art-location">⌖</div><h3>Share your location</h3><p>Choose to share your location so ONEAID can look for nearby services.</p></article>
+          <article class="step-card"><span class="step-number">02</span><div class="step-art art-search">⌕</div><h3>Explore nearby options</h3><p>View service names, approximate distance and available contact details.</p></article>
+          <article class="step-card"><span class="step-number">03</span><div class="step-art art-connect">↗</div><h3>Contact or get directions</h3><p>Call the listed facility or open directions. Confirm availability directly.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="safety-section section-wrap" id="safety">
+      <div class="safety-mark">✓</div><div><div class="eyebrow">IMPORTANT TO KNOW</div><h2>Built to guide you.<br><em>Not to delay emergency care.</em></h2><p>ONEAID is a service-discovery directory. It does not replace emergency responders, medical advice or official dispatch systems. If someone is in immediate danger, call <strong>112</strong> first.</p></div><a href="https://112.gov.in/" target="_blank" rel="noopener noreferrer" class="safety-link">Official 112 portal <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true"><span></span><i></i></span><span class="brand-name">ONE<span>AID</span><small>HELP WITHIN REACH</small></span></a><p>One Platform. Help Within Reach.</p><div class="footer-right"><a href="https://www.india.gov.in/" target="_blank" rel="noopener noreferrer">Government of India</a><span>© <span id="year"></span> ONEAID</span></div></footer>
+</body>
+</html>
